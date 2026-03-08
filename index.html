@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aylyn 💕</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Patrick Hand', cursive;
+    background:url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+    background-color:#fff5f7;
+    color:#333;
+    text-align:center;
+}
+
+header{
+    padding:60px 20px;
+    background:linear-gradient(135deg,#ffd1dc,#ffe6eb);
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+h1{
+    font-size:45px;
+    margin:0;
+}
+
+.subtitle{
+    font-family:'Quicksand';
+    margin-top:10px;
+}
+
+section{
+    max-width:900px;
+    margin:auto;
+    padding:50px 20px;
+}
+
+.polaroid{
+    background:white;
+    display:inline-block;
+    padding:12px;
+    margin:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    transform:rotate(-2deg);
+    transition:0.3s;
+}
+
+.polaroid:nth-child(even){
+    transform:rotate(3deg);
+}
+
+.polaroid:hover{
+    transform:scale(1.05) rotate(0deg);
+}
+
+.polaroid img{
+    width:220px;
+    display:block;
+}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    border:none;
+    border-radius:12px;
+    color:rgb(99, 119, 133);
+    font-size:16px;
+    cursor:pointer;
+    font-family:'Quicksand';
+}
+
+#btnAylyn{
+    background:#ff96f1;
+}
+
+#btnTu{
+    background:#200cdb;
+}
+
+button:hover{
+    opacity:0.8;
+}
+
+.message{
+    margin-top:25px;
+    font-size:20px;
+    min-height:40px;
+}
+
+.counter{
+    font-size:22px;
+    margin-top:15px;
+}
+
+footer{
+    margin-top:50px;
+    padding:40px;
+    background:#ffd6e0;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Aylyn & Federico</h1>
+<p class="subtitle">Un piccolo posto su internet creato solo per noi💕</p>
+</header>
+
+<section>
+
+<h2>Questo sito esiste per un motivo: perché esisti tu.</h2>
+
+<p>
+Aylyn, tra tutte le persone che potevo incontrare ho incontrato te.<br><br>
+Non importa quante difficoltà ci saranno.<br>
+A me basta stare  con te.<br><br>
+Sei la mia principessa 💕<br>
+e ti amo da morire.
+</p>
+
+<h3>💕 Insieme da 31 dicembre 2025</h3>
+<p id="counter"></p>
+
+</section>
+
+<section>
+<h2>Ascoltaci</h2>
+<p>Premi uno dei due bottoni per sentire le nostre voci:</p>
+
+<button id="btnAylyn" onclick="playVoice('aylyn')">La tua voce</button>
+<button id="btnTu" onclick="playVoice('tu')">La mia voce </button>
+
+<audio id="aylyn">
+<source src="aylyn.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="tu">
+<source src="tu.mp3" type="audio/mpeg">
+</audio>
+</section>
+
+<section>
+<h2>La nostra storia</h2>
+
+<p>
+Tutto è iniziato su Wizz.<br>
+Mi hai scritto tu per prima, ma quello che è nato dopo lo abbiamo costruito insieme.<br><br>
+Il 31 dicembre 2025 è diventato il primo giorno della nostra storia.<br><br>
+Quando mi dici che sono quello giusto per te<br>
+e che hai occhi solo per me,<br>
+capisco quanto sei speciale.
+</p>
+</section>
+
+<section>
+<h2>I miei messaggi preferiti</h2>
+
+<div class="polaroid">
+<img src="foto1.jpg">
+<p>Quando dici quella frase.</p>
+</div>
+
+<div class="polaroid">
+<img src="foto2.jpg">
+<p>Quando ti rendo fiera.</p>
+</div>
+
+<div class="polaroid">
+<img src="foto3.jpg">
+<p>Quando ci amiamo sempre  di piu'.</p>
+</div>
+
+<div class="polaroid">
+<img src="foto4.jpg">
+<p>Uno dei messaggi migliore mai letti.</p>
+</div>
+
+</section>
+
+<section>
+<h2>Quando hai bisogno di me</h2>
+
+<button onclick="msg('triste')">Se sei triste</button>
+<button onclick="msg('manco')">Se ti manco</button>
+<button onclick="msg('dormire')">Se non riesci a dormire</button>
+<button onclick="msg('dubbi')">Se dubiti di te stessa</button>
+
+<div class="message" id="box"></div>
+</section>
+
+<section>
+<h2>Il futuro</h2>
+
+<p>
+Voglio portarti in giro per il mondo.<br>
+Voglio creare una famiglia con te.<br>
+Voglio vivere con te per sempre.<br><br>
+Non so esattamente come sarà il futuro,<br>
+ma so che ti voglio dentro ogni mio domani.
+</p>
+</section>
+
+<footer>
+<p>
+Sei la mia principessa 💕<br>
+Ti amo da morire.
+</p>
+</footer>
+
+<script>
+// Contatore giorni insieme
+let startDate = new Date("2025-12-31T00:00:00");
+
+function updateCounter() {
+    let now = new Date();
+    let diff = now - startDate;
+    let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    document.getElementById("counter").innerHTML = "Siamo insieme da <b>" + days + "</b> giorni 💕";
+}
+
+updateCounter(); // aggiorna subito
+setInterval(updateCounter, 1000 * 60 * 60); // aggiorna ogni ora
+
+// Messaggi interattivi
+function msg(type){
+    let text="";
+    if(type=="triste"){ text="Amo, ricordati una cosa: non sei sola. Io sono sempre qui." }
+    if(type=="manco"){ text="Anche tu mi manchi. Ma sappi che sono sempre presente anche non fisicamente." }
+    if(type=="dormire"){ text="Chiudi gli occhi e immagina noi due tranquilli insieme." }
+    if(type=="dubbi"){ text="Sei perfetta. E amo ogni singola cellula di te." }
+    document.getElementById("box").innerText=text
+}
+
+// Bottoni voci
+function playVoice(who){
+    document.getElementById('aylyn').pause();
+    document.getElementById('tu').pause();
+    document.getElementById('aylyn').currentTime=0;
+    document.getElementById('tu').currentTime=0;
+    document.getElementById(who).play();
+}
+</script>
+
+</body>
+</html>
